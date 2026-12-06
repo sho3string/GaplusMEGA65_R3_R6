@@ -1,67 +1,41 @@
-MiSTer2MEGA65
-=============
+Gaplus for MEGA65
+=================
 
-MiSTer2MEGA65 is a framework to simplify porting MiSTer cores to the MEGA65.
+Gaplus, also known as Galaga 3, a classic arcade shooter that continues the legendary space battle saga.  
+Originally released in the 1980s, Gaplus invites players to pilot their spacecraft through waves of alien  
+invaders in a dynamic and challenging environment.
 
-![Title Image](doc/wiki/assets/MiSTer2MEGA65-Title.png)
+In Gaplus you take control of a lone starfighter in a mission to fend off the relentless alien forces. This game builds  
+upon its predecessors with new mechanics, enemies, and power-ups, offering a fresh yet nostalgic experience for  
+fans of the series. With enhanced graphics, faster gameplay, and innovative features, Gaplus ensures hours of   
+thrilling action.
 
-Learn more by
-[watching this YouTube video](https://youtu.be/9Ib7z64z9N4)
-and get started by reading the
-[MiSTer2MEGA65 Wiki](https://github.com/sy2002/MiSTer2MEGA65/wiki).
+This core is based on the
+[MrX-8B](https://github.com/MrX-8B/MiSTer-Arcade-Gaplus)
+Gaplus core which
+itself is based on the wonderful work of [MrX-8B](AUTHORS).
 
-TL;DR
------
+The core uses the [MiSTer2MEGA65](https://github.com/sy2002/MiSTer2MEGA65)
+framework and [QNICE-FPGA](https://github.com/sy2002/QNICE-FPGA) for
+FAT32 support (loading ROMs, mounting disks) and for the
+on-screen-menu.
 
-1. Scroll up and press the "Use this template" button to start a new
-   MiSTer2MEGA65 project. Then fork the MiSTer core you want to port
-   and make it a Git submodule of your newly created project.
+How to install the Gaplus core on your MEGA65
+---------------------------------------------
+Download the powershell or shell script depending on your preferred platform ( Windows, Linux/Unix and MacOS supported )
 
-2. Wrap the MiSTer core inside `CORE/vhdl/main.vhd` while
-   adjusting the clocks in `CORE/vhdl/clk.vhd`. Provide RAMs, ROMs and other
-   devices in `CORE/vhdl/mega65.vhd` and wire everything correctly.
+Run the script: a) First extract all the files within the zip to any working folder.
 
-3. Configure your core's behavior, including how the start screen looks like,
-   what ROMs should be loaded (and where to), the abilities of the
-   <kbd>Help</kbd> menu and more in `CORE/vhdl/config.vhd` and in
-   `CORE/vhdl/globals.vhd`.
+b) Copy the powershell or shell script to the same folder and execute it to create the following files.
 
-**DONE** your core is ported to MEGA65! :-)
+**Ensure the following files are present and sizes are correct**
+![image](https://github.com/user-attachments/assets/a41b753a-3d0b-4d9a-b80b-e201e7ad58fb)  
+For Windows run the script via PowerShell gaplus_rom_installer.ps1  
+Simply select the script and with the right mouse button select the Run with Powershell  
+![image](https://github.com/user-attachments/assets/ba35d495-18dd-4794-8dcc-2961ad8e15c2)  
+For Linux/Unix/MacOS execute ./gaplus_rom_installer.sh  
 
-*Obviously, this is a shameless exaggeration of how easy it is to work with
-MiSTer2MEGA65, but you get the gist of it.*
+The script will automatically create the /arcade/gaplus folder where the generated ROMs will reside.  
 
-Getting started, detailed documentation and support
----------------------------------------------------
+Copy or move "arcade/gaplus" to your MEGA65 SD card: You may either use the bottom SD card tray of the MEGA65 or the tray at the backside of the computer (the latter has precedence over the first).  
 
-1. You might whant to start your journey
-  [here](https://github.com/sy2002/MiSTer2MEGA65/wiki/1.-What-is-MiSTer2MEGA65)
-  and then follow the reading track that is pointed out in the
-  respective chapters.
-
-2. Run through this tutorial: https://files.mega65.org?ar=898d573b-d30d-4438-8893-09455bd16400
-
-3. Choose the MiSTer core you want to port here: https://mister-devel.github.io/MkDocs_MiSTer/
-
-4. Use [The Ultimate MiSTer2MEGA65 Porting Guide](https://github.com/sy2002/MiSTer2MEGA65/wiki/The-Ultimate-MiSTer2MEGA65-Porting-Guide) to do the actual work. The guide contains all steps "From Zero to Hero".
-
-Status of the framework
------------------------
-
-**The MiSTer2MEGA (M2M) framework is stable and ready for being used.**
-The reference implementation of the M2M framework is the
-[Commodore 64 for MEGA65](https://github.com/MJoergen/C64MEGA65).
-Additionally there is already
-[a decent amount of cores](https://cores.mega65.org)
-that are based on the M2M framework. Head to the
-[Alternate MEGA65 cores](https://sy2002.github.io/m65cores/)
-website to learn more.
-
-[The Ultimate MiSTer2MEGA65 Porting Guide](https://github.com/sy2002/MiSTer2MEGA65/wiki/The-Ultimate-MiSTer2MEGA65-Porting-Guide)
-is very comprehensive - if you miss something or have questions, contact us on Discord.
-
-The [Commodore 64 for MEGA65](https://github.com/MJoergen/C64MEGA65) is the reference implementation
-of the M2M framework and [The Ultimate MiSTer2MEGA65 Porting Guide](https://github.com/sy2002/MiSTer2MEGA65/wiki/The-Ultimate-MiSTer2MEGA65-Porting-Guide) uses it heavily to provide you with examples. Don't hesitate to take code snippets from the
-[Commodore 64 for MEGA65](https://github.com/MJoergen/C64MEGA65) for your own projects.
-nd join the
-[friendly MEGA65 community on Discord](https://discord.com/channels/719326990221574164/1177364456896999485).
